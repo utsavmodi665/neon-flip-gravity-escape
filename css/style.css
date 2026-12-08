@@ -20,3 +20,5 @@ h2{font-size:1.3em;letter-spacing:.7em;color:#a64dff;text-shadow:0 0 .6em #a64df
 .newbest{font-size:1.5em;font-weight:700;color:#ffe14d;text-shadow:0 0 .5em #fb0;animation:pulse .6s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.15);opacity:.7}}
 #pbtn{position:absolute;top:calc(var(--u)*10);right:calc(var(--u)*14);width:calc(var(--u)*50);height:calc(var(--u)*50);border-radius:50%;border:2px solid #0ff;background:#0ff2;color:#0ff;font-size:calc(var(--u)*18);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.orb,.newbest,.screen{animation:none}}
+#stage.portrait{aspect-ratio:9/16;width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16))}
+.portrait .screen{font-size:calc(var(--u)*17)}.portrait #pbtn{top:calc(var(--u)*30)}
