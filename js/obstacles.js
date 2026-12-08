@@ -3,11 +3,11 @@ const list=[],orbs=[];let spawnIn=0;
 const rest=s=>s>0?C.FLOOR-C.R:C.CEIL+C.R,R=(x,y,w,h)=>({k:0,x,y,w,h}),on=(o,t)=>((t+o.ph)%1.6)<.8;
 function shapes(o,t){switch(o.t){
 case'spike':{const r=[];for(let i=0;i<o.n;i++)r.push(R(o.x+i*44+9,o.s>0?C.FLOOR-42:C.CEIL,26,42));return r}
-case'piston':{const h=50+(Math.sin(t*2.2+o.ph)+1)*50;return[R(o.x,o.s>0?C.FLOOR-h:C.CEIL,o.w,h)]}
-case'wall':return[R(o.x,o.s>0?C.FLOOR-300:C.CEIL,o.w,300)];
+case'piston':{const h=(50+(Math.sin(t*2.2+o.ph)+1)*50)*C.K;return[R(o.x,o.s>0?C.FLOOR-h:C.CEIL,o.w,h)]}
+case'wall':{const h=300*C.K;return[R(o.x,o.s>0?C.FLOOR-h:C.CEIL,o.w,h)]}
 case'laser':if(!on(o,t))return[];return[o.s>0?R(o.x+4,C.CEIL,8,C.FLOOR-C.CEIL-110):R(o.x+4,C.CEIL+110,8,C.FLOOR-C.CEIL-110)];
 case'rotor':{const cx=o.x+o.w/2,cy=o.s>0?C.FLOOR:C.CEIL,a=t*2.8*o.sp+o.ph,dx=Math.cos(a)*110,dy=Math.sin(a)*110;return[{k:1,x1:cx-dx,y1:cy-dy,x2:cx+dx,y2:cy+dy}]}
-case'platform':return[R(o.x,360+Math.sin(t*1.8+o.ph)*140-9,o.w,18)]}return[]}
+case'platform':return[R(o.x,C.MID+Math.sin(t*1.8+o.ph)*140*C.K-9,o.w,18)]}return[]}
 function dist(s,px,py){if(!s.k){return Math.hypot(Math.max(s.x-px,0,px-s.x-s.w),Math.max(s.y-py,0,py-s.y-s.h))}
 const vx=s.x2-s.x1,vy=s.y2-s.y1,u=Math.max(0,Math.min(1,((px-s.x1)*vx+(py-s.y1)*vy)/(vx*vx+vy*vy)));return Math.hypot(px-s.x1-u*vx,py-s.y1-u*vy)-3}
 function make(type,s,x,lv){const o={t:type,x,s,w:36,ph:Math.random()*6.28,sp:Math.random()<.5?1:-1,best:99,done:false};
@@ -20,7 +20,7 @@ function pattern(x,lv,speed){const type=pick(POOL[lv]),s=Math.random()<.5?1:-1;
 if(type==='double'){const a=make(pick(['spike','wall','piston']),s,x,lv);row(x,a.w,rest(-s),2);
 const x2=x+a.w+speed*.9,bt=pick(['spike','piston','laser']),b=make(bt,bt==='laser'?s:-s,x2,lv);row(x2,b.w,rest(bt==='laser'?s:-s),2);return x2+b.w-x}
 const o=make(type,s,x,lv),safe=type==='laser'?s:-s;row(x,o.w,rest(safe),o.w>100?4:3);
-if((type==='spike'||type==='piston'||type==='wall')&&Math.random()<.4)orbs.push({x:x+o.w/2,y:360,ph:0});return o.w}
+if((type==='spike'||type==='piston'||type==='wall')&&Math.random()<.4)orbs.push({x:x+o.w/2,y:C.MID,ph:0});return o.w}
 return{list,orbs,
 reset(){list.length=0;orbs.length=0;spawnIn=700},
 update(dt,speed,t,lv,p,ev){let hit=false;spawnIn-=speed*dt;
