@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>NEON FLIP: GRAVITY ESCAPE</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css"></head><body>
+<div id="stage"><canvas id="game"></canvas>
+<div class="screen" id="menu"><div class="orb"></div><h1>NEON <b>FLIP</b></h1><h2>GRAVITY ESCAPE</h2>
+<div class="best">BEST SCORE <span id="m-best">0</span></div>
+<button class="btn" id="b-play">PLAY</button><button class="btn alt" id="b-how">HOW TO PLAY</button><button class="btn alt" id="b-sound">SOUND: ON</button>
+<p class="credits">Made with HTML5 Canvas + Web Audio. No assets, no tracking.</p></div>
+<div class="screen hidden" id="howto"><h1 class="s">HOW TO PLAY</h1>
+<p class="txt"><b>Flip gravity</b> to jump between floor and ceiling.<br>Desktop: Space, Arrow Up or click. Pause: P.<br>Mobile: tap the screen.<br><br>Collect pink orbs to build a combo. Pass close to hazards for near-miss bonus.<br>Lasers blink: stay on the safe side or time your pass.<br>Rotors and platforms block the middle, so stay on one side.</p>
+<button class="btn" id="b-back">BACK</button></div>
+<div class="screen hidden" id="pause"><h1 class="s">PAUSED</h1><button class="btn" id="b-resume">RESUME</button><button class="btn alt" id="b-pmenu">MAIN MENU</button></div>
+<div class="screen hidden" id="over"><h1 class="s red">GAME OVER</h1><div id="newbest" class="newbest hidden">NEW HIGH SCORE!</div>
+<div class="stats"><span>Final score</span><b id="o-score">0</b><span>Best score</span><b id="o-best">0</b><span>Energy collected</span><b id="o-energy">0</b><span>Survival time</span><b id="o-time">0s</b></div>
+<button class="btn" id="b-again">PLAY AGAIN</button><button class="btn alt" id="b-omenu">MAIN MENU</button></div>
+<button id="pbtn" class="hidden" aria-label="Pause">❚❚</button></div>
+<script src="js/audio.js"></script><script src="js/particles.js"></script><script src="js/player.js"></script>
+<script src="js/obstacles.js"></script><script src="js/ui.js"></script><script src="js/game.js"></script></body></html>
